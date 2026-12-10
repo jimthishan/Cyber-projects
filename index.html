@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imthishan's Portfolio</title>
+
+  <!-- Google Fonts: Share Tech Mono for that terminal feel, plus Rajdhani for headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      
+      <span class="bracket">[</span> Imthishan <span class="bracket">]</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       - Intro text 
+       - Terminal lines 
+  ============================================================ -->
+  <section class="hero" id="home">
+I’m a cybersecurity student who enjoys breaking things to understand how they work. I spend most of my time working on labs, CTFs, and projects related to web security and networks.
+    <!-- Decorative background grid -->
+    <div class="grid-overlay"></div>
+
+    <!-- Animated scan line -->
+    <div class="scan-line"></div>
+
+    <div class="hero-content">
+      <!-- Decorative terminal prompt -->
+      <p class="terminal-prompt">
+        <span class="prompt-symbol">$</span> whoami
+      </p>
+
+      <!--name-->
+      <h1 class="hero-title">
+        <span class="glitch" data-text="YourName">J.Imthishan Roshan</span>
+      </h1>
+
+      <!--tagline/role-->
+      <p class="hero-subtitle">Cybersecurity Student &amp; Enthusiast</p>
+
+      <!-- EDIT: A short bio — keep it 1-2 lines -->
+      <p class="hero-bio">
+        Exploring vulnerabilities, building defenses, and learning the art of ethical hacking.
+        CTF player. Pentesting. love to learn.
+      </p>
+      <p class="hero-bio">
+        Loves travelling &amp; Adventures 
+      </p>
+      <div class="hero-buttons">
+        <!-- This button scrolls to the #projects section -->
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+
+        <!-- EDIT: Replace # with your actual GitHub profile URL -->
+        <a href="https://github.com/jimthishan" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+
+      <!-- Decorative status indicators -->
+      <div class="status-bar">
+        <span class="status-dot active"></span>
+        <span class="status-text">Systems Online</span>
+        <span class="status-divider">|</span>
+        <span class="status-text">Threat Level: Low</span>
+      </div>
+    </div>
+
+    <!-- Decorative side terminal block -->
+    <div class="hero-terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="t-dot red"></span>
+        <span class="t-dot yellow"></span>
+        <span class="t-dot green"></span>
+        <span class="t-title">terminal</span>
+      </div>
+      <div class="terminal-body">
+        <p><span class="t-green">→</span> Scanning network...</p>
+        <p><span class="t-blue">→</span> Ports analyzed: <span class="t-green">65535</span></p>
+        <p><span class="t-green">→</span> Vulnerabilities found: <span class="t-red">3</span></p>
+        <p><span class="t-blue">→</span> Generating report...</p>
+        <p><span class="t-green">→</span> Status: <span class="t-green">SECURED</span></p>
+        <p class="cursor-line"><span class="t-green">$</span> <span class="blink-cursor">_</span></p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       HOW TO ADD FILES (PDF / DOCX):
+       ----------------------------------
+       1. Create a "files" folder next to your index.html
+       2. Inside "files", create a folder for each project:
+            /portfolio
+              index.html
+              styles.css
+              script.js
+              /files
+                /project1
+                  report.pdf
+                  documentation.docx
+                /project2
+                  report.pdf
+                /project3
+                  writeup.pdf
+
+       3. Use the href paths shown in the buttons below.
+          Example: href="files/project1/report.pdf"
+          That tells the browser to look for:
+            "files" folder → "project1" subfolder → "report.pdf"
+
+       HOW TO ADD A NEW PROJECT CARD:
+       ----------------------------------
+       Copy one full <div class="project-card"> ... </div> block,
+       paste it after the last card, and update the content.
+  ============================================================ -->
+  <section class="projects" id="projects">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label"><span class="bracket">//</span> projects</p>
+        <h2 class="section-title">My Work</h2>
+        <p class="section-sub">A collection of security research, CTF Builds &amp; writeups, security infrastructure I've built.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- ── PROJECT CARD 1 ── -->
+        <div class="project-card" data-index="0">
+          <div class="card-header">
+            <span class="card-number">01</span>
+            <div class="card-tags">
+              <!-- EDIT: Change tags to match your project topic -->
+              <span class="tag">Cloud Security</span>
+              <span class="tag">Risk Assessment</span>
+            </div>
+          </div>
+
+          <!-- EDIT: Change project title -->
+          <h3 class="card-title">MediCloud Security Infrastructure Design</h3>
+
+          <!-- EDIT: Short description of what the project does -->
+          <p class="card-desc">
+            A security-focused infrastructure design for a cloud-based healthcare system, addressing data protection,
+            secure access control, and network segmentation. The project includes threat modeling and implementation 
+            of layered security controls to safeguard sensitive medical data.
+          </p>
+
+          <div class="card-buttons">
+            <!--
+              "View Project" — link to a live demo, GitHub repo, or any URL.
+              EDIT: Replace # with your actual project link.
+              Example: href="https://github.com/yourusername/recon-tool"
+            -->
+            
+            <!--
+              "View Files" — links directly to your PDF/DOCX in the files folder.
+              EDIT: Replace the href with the correct path to your document.
+              Make sure the file physically exists at that location!
+
+              Example PDF:   href="files/project1/report.pdf"
+              Example DOCX:  href="files/project1/documentation.docx"
+            -->
+            <a href="files/projects/SEM 1 ass/cs  group  assignment final.pdf" class="btn btn-sm btn-outline" target="_blank">
+              📄 View Files
+            </a>
+          </div>
+
+          <!--
+            OPTIONAL EXTRA FILES:
+            Uncomment the block below if you want to show multiple file links.
+            Just duplicate <a> tags for each file.
+          -->
+          <!--
+          <div class="card-file-list">
+            <a href="files/project1/report.pdf" target="_blank">📑 Full Report (PDF)</a>
+            <a href="files/project1/documentation.docx" target="_blank">📝 Documentation (.docx)</a>
+          </div>
+          -->
+        </div>
+
+
+       
+
+
+        <!-- ── PROJECT CARD 3 ── -->
+        <div class="project-card" data-index="2">
+          <div class="card-header">
+            <span class="card-number">02</span>
+            <div class="card-tags">
+              <!-- EDIT: Change tags -->
+              <span class="tag">CTF</span>
+              <span class="tag">Forensics</span>
+            </div>
+          </div>
+
+          <!-- EDIT: Change project title -->
+          <h3 class="card-title">CTF Writeup — HackTheBox</h3>
+
+          <!-- EDIT: Change project description -->
+          <p class="card-desc">
+            Detailed writeup of a HackTheBox machine covering enumeration, exploitation,
+            privilege escalation, and post-exploitation techniques used to capture the flag.
+          </p>
+
+          <div class="card-buttons">
+            <!-- EDIT: Replace # with a link to your writeup post or repo -->
+            <a href="#" class="btn btn-sm btn-primary" target="_blank">View Project</a>
+
+            <!--
+              EDIT: Replace path with your actual file.
+              Example for a Word doc: href="files/project3/writeup.docx"
+              Example for a PDF:      href="files/project3/writeup.pdf"
+            -->
+            <a href="files/project3/writeup.pdf" class="btn btn-sm btn-outline" target="_blank">
+              📄 View Files
+            </a>
+          </div>
+        </div>
+
+
+         <!-- ── PROJECT CARD 2 ── -->
+        <div class="project-card" data-index="2">
+          <div class="card-header">
+            <span class="card-number">03</span>
+            <div class="card-tags">
+              <!-- EDIT: Change tags -->
+              <span class="tag">Red Team
+              -Exploitation</span>
+              <span class="tag">Infrastructure</span>
+            </div>
+          </div>
+
+          <!-- EDIT: Change project title -->
+          <h3 class="card-title">CTF Writeup — HackTheBox</h3>
+
+          <!-- EDIT: Change project description -->
+          <p class="card-desc">
+            A self-developed CTF box focused on practical hacking scenarios, 
+            including port scanning, service enumeration, exploitation, and privilege escalation in a safe lab setup.
+          </p>
+
+          <div class="card-buttons">
+            <!-- EDIT: Replace # with a link to your writeup post or repo -->
+            <a href="https://drive.google.com/drive/folders/18wxHid0XwkQhXPsqyK4vtZ21oycKf2Ke?usp=drive_link" class="btn btn-sm btn-primary" target="_blank">View Project</a>
+
+            <!--
+              EDIT: Replace path with your actual file.
+              Example for a Word doc: href="files/project3/writeup.docx"
+              Example for a PDF:      href="files/project3/writeup.pdf"
+            -->
+            <a href="files/projects/CTF BOX/CTF BOX how its made.docx.pdf" class="btn btn-sm btn-outline" target="_blank">
+              📄 View Files
+            </a>
+          </div>
+        </div>
+
+
+
+        <!-- ══════════════════════════════════════════════════
+             ADD A NEW PROJECT CARD HERE
+             Copy everything from "PROJECT CARD 1" above,
+             paste it here, update the number, title,
+             description, tags, and file paths.
+        ══════════════════════════════════════════════════ -->
+
+      </div><!-- /projects-grid -->
+    </div><!-- /container -->
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+       - EDIT: Replace the email address with yours
+       - You can also add LinkedIn, GitHub, etc.
+  ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label"><span class="bracket">//</span> contact</p>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-sub">Open to collaborations, CTF teams, and internship opportunities.</p>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <div>
+            <p class="contact-label">Email</p>
+            <!-- EDIT: Replace with your actual email address -->
+            <a href="mailto:Jimthishanr@gmail.com" class="contact-link">Jimthishanr@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <div class="contact-item">
+          <span class="contact-icon">⌥</span>
+          <div>
+            <p class="contact-label">GitHub</p>
+            <!-- EDIT: Replace with your GitHub profile URL and username -->
+            <a href="https://github.com/jimthishan" target="_blank" class="contact-link">
+              github.com/Jimthishan
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <div class="contact-item">
+          <span class="contact-icon">◈</span>
+          <div>
+            <p class="contact-label">LinkedIn</p>
+            <!-- EDIT: Replace with your LinkedIn profile URL -->
+            <a href="www.linkedin.com/in/imthishan-roshan-26a213385" target="_blank" class="contact-link">
+              linkedin.com/in/Imthishan Roshan
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       - EDIT: Change "YourName" to your actual name
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <span class="bracket">[</span> Jaalinoos Imthishan Roshan <span class="bracket">]</span>
+        &nbsp;·&nbsp; Built with curiosity &amp; caffeine
+      </p>
+      <p class="footer-sub">© 2026 · Stay ethical, stay curious.</p>
+    </div>
+  </footer>
+
+
+  <!-- Link to your JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>

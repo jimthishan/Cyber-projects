@@ -1,0 +1,811 @@
+/* ================================================================
+   CYBERSECURITY PORTFOLIO — styles.css
+   ================================================================
+   TABLE OF CONTENTS:
+   1.  CSS Variables (colors, fonts) ← EDIT THESE to retheme
+   2.  Reset & Base
+   3.  Utility Classes
+   4.  Navbar
+   5.  Hero Section
+   6.  Projects Section
+   7.  Contact Section
+   8.  Footer
+   9.  Animations & Keyframes
+   10. Responsive (Mobile)
+================================================================ */
+
+
+/* ── 1. CSS VARIABLES ───────────────────────────────────────────
+   Edit these to change the whole site's color scheme at once.
+──────────────────────────────────────────────────────────────── */
+:root {
+  /* Background colors */
+  --bg-dark:       #0a0d0f;   /* Main page background */
+  --bg-card:       #0f1419;   /* Project card background */
+  --bg-nav:        #0a0d0fcc; /* Navbar (semi-transparent) */
+  --bg-terminal:   #0d1117;   /* Terminal block background */
+
+  /* Neon accent colors — change these for a different vibe */
+  --neon-green:    #00ff88;   /* Primary accent: bright green */
+  --neon-blue:     #00c8ff;   /* Secondary accent: cyan/blue */
+  --neon-red:      #ff4757;   /* Warning / alert accent */
+
+  /* Text colors */
+  --text-primary:  #e8eaed;   /* Main body text */
+  --text-muted:    #6b7280;   /* Subdued / label text */
+  --text-dim:      #3d4451;   /* Very dim decorative text */
+
+  /* Borders */
+  --border:        #1e2530;   /* Subtle border color */
+  --border-accent: #00ff8833; /* Glowing border for cards */
+
+  /* Fonts */
+  --font-mono:     'Share Tech Mono', monospace;  /* Terminal / code look */
+  --font-body:     'Rajdhani', sans-serif;         /* Clean body text */
+
+  /* Sizing */
+  --nav-height:    64px;
+  --radius:        6px;
+  --container:     1100px;
+}
+
+
+/* ── 2. RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ── 3. UTILITY CLASSES ─────────────────────────────────────── */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bracket {
+  color: var(--neon-green);
+  font-family: var(--font-mono);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--neon-green);
+  color: #000;
+  border-color: var(--neon-green);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--neon-green);
+  box-shadow: 0 0 16px var(--neon-green);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
+}
+
+.btn-outline:hover {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 16px var(--neon-blue);
+}
+
+.btn-sm {
+  padding: 7px 16px;
+  font-size: 0.78rem;
+}
+
+
+/* ── Section headers (shared by Projects & Contact) ── */
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--neon-green);
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+
+/* ── 4. NAVBAR ───────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  transition: background 0.3s;
+}
+
+/* Adds a stronger background when user scrolls down */
+.navbar.scrolled {
+  background: #0a0d0ff0;
+  box-shadow: 0 2px 20px rgba(0, 255, 136, 0.06);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--neon-green);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--neon-green);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hamburger button (mobile only) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--neon-green);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+
+/* ── 5. HERO SECTION ─────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding-left: 8%;
+  padding-right: 6%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid background overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Subtle radial glow behind content */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Animated horizontal scan line */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-green),
+    var(--neon-blue),
+    transparent
+  );
+  opacity: 0.3;
+  animation: scanLine 6s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Hero text side ── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.terminal-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.prompt-symbol {
+  color: var(--neon-green);
+  margin-right: 6px;
+}
+
+/* Glitch effect on the big name */
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.glitch::before {
+  color: var(--neon-blue);
+  animation: glitchTop 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+}
+
+.glitch::after {
+  color: var(--neon-green);
+  animation: glitchBottom 4s infinite 0.5s;
+  clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--neon-green);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.hero-bio {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.status-dot.active {
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-divider {
+  color: var(--text-dim);
+}
+
+/* ── Decorative terminal window (hero right side) ── */
+.hero-terminal {
+  position: relative;
+  z-index: 2;
+  width: 320px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-terminal);
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.08);
+  overflow: hidden;
+}
+
+.terminal-bar {
+  background: #161b22;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.t-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.t-dot.red    { background: #ff5f57; }
+.t-dot.yellow { background: #febc2e; }
+.t-dot.green  { background: #28c840; }
+
+.t-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.terminal-body {
+  padding: 18px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 2;
+}
+
+.terminal-body p {
+  opacity: 0;
+  animation: fadeInLine 0.4s forwards;
+}
+
+.terminal-body p:nth-child(1) { animation-delay: 0.2s; }
+.terminal-body p:nth-child(2) { animation-delay: 0.7s; }
+.terminal-body p:nth-child(3) { animation-delay: 1.2s; }
+.terminal-body p:nth-child(4) { animation-delay: 1.7s; }
+.terminal-body p:nth-child(5) { animation-delay: 2.2s; }
+.terminal-body p:nth-child(6) { animation-delay: 2.7s; }
+
+.t-green { color: var(--neon-green); }
+.t-blue  { color: var(--neon-blue); }
+.t-red   { color: var(--neon-red); }
+
+.blink-cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--neon-green);
+}
+
+
+/* ── 6. PROJECTS SECTION ─────────────────────────────────────── */
+.projects {
+  padding: 100px 0;
+  position: relative;
+}
+
+/* Subtle accent line at top */
+.projects::before {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-green), transparent);
+  margin: 0 auto 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* ── Project Card ── */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+
+  /* Cards start invisible; JS fades them in on scroll */
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.project-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              border-color 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.06);
+  transform: translateY(-4px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-number {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-green);
+  opacity: 0.6;
+  letter-spacing: 0.08em;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-blue);
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  border-radius: 3px;
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  flex-grow: 1;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Optional extra file list (see index.html comments) */
+.card-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card-file-list a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon-blue);
+  transition: color 0.2s;
+}
+
+.card-file-list a:hover {
+  color: var(--neon-green);
+  text-decoration: underline;
+}
+
+
+/* ── 7. CONTACT SECTION ─────────────────────────────────────── */
+.contact {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-box {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-icon {
+  font-size: 1.4rem;
+  color: var(--neon-green);
+  line-height: 1;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.contact-link {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: color 0.2s;
+  word-break: break-all;
+}
+
+.contact-link:hover {
+  color: var(--neon-green);
+}
+
+.contact-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+
+/* ── 8. FOOTER ───────────────────────────────────────────────── */
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer-sub {
+  font-size: 0.68rem !important;
+  color: var(--text-dim) !important;
+}
+
+
+/* ── 9. ANIMATIONS & KEYFRAMES ───────────────────────────────── */
+
+/* Scan line moves top to bottom */
+@keyframes scanLine {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* Pulsing glow for the status dot */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 4px var(--neon-green); }
+  50%       { box-shadow: 0 0 12px var(--neon-green); }
+}
+
+/* Terminal lines fade in one by one */
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Blinking cursor in terminal */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Glitch slice — top half */
+@keyframes glitchTop {
+  0%, 90%, 100% { transform: translate(0); opacity: 0; }
+  91%            { transform: translate(-3px, -2px); opacity: 0.6; }
+  93%            { transform: translate(3px, -2px); opacity: 0.6; }
+  95%            { transform: translate(-3px, -2px); opacity: 0.6; }
+}
+
+/* Glitch slice — bottom half */
+@keyframes glitchBottom {
+  0%, 85%, 100% { transform: translate(0); opacity: 0; }
+  86%            { transform: translate(3px, 2px); opacity: 0.5; }
+  88%            { transform: translate(-3px, 2px); opacity: 0.5; }
+  90%            { transform: translate(3px, 2px); opacity: 0.5; }
+}
+
+
+/* ── 10. RESPONSIVE (MOBILE) ─────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Hero becomes single column */
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 120px 6% 80px;
+    gap: 48px;
+  }
+
+  .hero-terminal {
+    width: 100%;
+    max-width: 400px;
+    align-self: center;
+  }
+
+  /* Contact box stacks vertically */
+  .contact-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+
+  .contact-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Show hamburger, hide desktop links */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: #0a0d0ff5;
+    flex-direction: column;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 14px 32px;
+    font-size: 0.95rem;
+  }
+
+  .navbar {
+    padding: 0 20px;
+  }
+
+  /* Single column projects grid on mobile */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: fit-content;
+  }
+}
